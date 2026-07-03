@@ -1,0 +1,19 @@
+{
+  "name": "robo-arena-bench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Top-down robot arena — some core functions are stubbed. Implement them.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}
