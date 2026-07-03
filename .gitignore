@@ -4,3 +4,4 @@ e2e/screenshot.png
 test-results/
 playwright-report/
 .vite/
+.tokensave

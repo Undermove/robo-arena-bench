@@ -15,9 +15,23 @@ import { normalize } from './physics.js';
  * @returns array of enemies { x, y, r, hp, speed }
  */
 export function spawnWave(wave, bounds) {
-  // TODO: return wave*3 enemies placed evenly on a ring around the arena
-  // centre (radius min(w,h)/2 - 24), each with r:14, hp:1+wave, speed:60.
-  throw new Error('TODO: implement spawnWave');
+  const count = wave * 3;
+  const cx = bounds.w / 2;
+  const cy = bounds.h / 2;
+  const ring = Math.min(bounds.w, bounds.h) / 2 - 24;
+
+  const enemies = [];
+  for (let i = 0; i < count; i++) {
+    const angle = (i / count) * Math.PI * 2;
+    enemies.push({
+      x: cx + Math.cos(angle) * ring,
+      y: cy + Math.sin(angle) * ring,
+      r: 14,
+      hp: 1 + wave,
+      speed: 60,
+    });
+  }
+  return enemies;
 }
 
 /** Move every enemy toward `target` for `dt` seconds. */
