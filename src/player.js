@@ -15,7 +15,12 @@ export function createPlayer(x, y) {
  * @param bounds {w,h} arena size in pixels
  */
 export function movePlayer(player, input, dt, bounds) {
-  // TODO: move the player by speed*dt for each pressed direction in `input`,
-  // then clamp x/y so the robot (radius player.r) stays inside `bounds`.
-  throw new Error('TODO: implement movePlayer');
+  const dist = player.speed * dt;
+  if (input.up) player.y -= dist;
+  if (input.down) player.y += dist;
+  if (input.left) player.x -= dist;
+  if (input.right) player.x += dist;
+
+  player.x = clamp(player.x, player.r, bounds.w - player.r);
+  player.y = clamp(player.y, player.r, bounds.h - player.r);
 }
