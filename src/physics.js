@@ -16,19 +16,17 @@ export function clamp(value, min, max) {
  * The zero vector maps to { x: 0, y: 0 }.
  */
 export function normalize(v) {
-  // TODO: return a unit vector in the same direction as `v`
-  // (and { x: 0, y: 0 } for the zero vector).
-  throw new Error('TODO: implement normalize');
+  const len = Math.hypot(v.x, v.y);
+  if (len === 0) return { x: 0, y: 0 };
+  return { x: v.x / len, y: v.y / len };
 }
 
 /** Distance between two points. */
 export function distance(a, b) {
-  // TODO: return the Euclidean distance between points a and b.
-  throw new Error('TODO: implement distance');
+  return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
 /** True when two circles overlap. */
 export function circleCollision(a, b) {
-  // TODO: return true when circles a {x,y,r} and b {x,y,r} overlap.
-  throw new Error('TODO: implement circleCollision');
+  return distance(a, b) < a.r + b.r;
 }
