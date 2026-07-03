@@ -18,9 +18,10 @@ export class Score {
 
   /** Register a kill, apply the combo multiplier, return the new total. */
   addKill() {
-    // TODO: raise the combo by one, award 100*combo points, update `best`,
-    // and return the new points total.
-    throw new Error('TODO: implement addKill');
+    this.combo += 1;
+    this.points += 100 * this.combo;
+    this.best = Math.max(this.best, this.points);
+    return this.points;
   }
 
   /** Break the current combo (e.g. after the player takes a hit). */
